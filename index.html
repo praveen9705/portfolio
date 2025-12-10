@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chittimalla Praveen Kumar - Portfolio</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* =========================================
+           CSS STYLES (Visual Design)
+           ========================================= */
+        :root {
+            --primary: #1e3a8a; /* Dark Blue */
+            --primary-light: #3b82f6; /* Blue */
+            --bg-color: #f9fafb;
+            --text-dark: #1f2937;
+            --text-gray: #4b5563;
+            --white: #ffffff;
+            --border: #e5e7eb;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body { background-color: var(--bg-color); color: var(--text-dark); line-height: 1.6; }
+
+        /* HEADER */
+        header { background: linear-gradient(135deg, var(--primary), #1e293b); color: var(--white); padding: 3rem 1rem; text-align: center; position: relative; overflow: hidden; }
+        .header-content { position: relative; z-index: 10; max-width: 800px; margin: 0 auto; }
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .role { font-size: 1.2rem; color: #bfdbfe; margin-bottom: 1.5rem; }
+        
+        .social-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+        .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem; border-radius: 50px; text-decoration: none; font-weight: 500; transition: all 0.3s ease; font-size: 0.9rem; }
+        
+        .btn-glass { background: rgba(255,255,255,0.1); color: var(--white); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(5px); }
+        .btn-glass:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+
+        .btn-download { background: var(--white); color: var(--primary); font-weight: bold; border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn-download:hover { background: #f0f9ff; transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.15); }
+
+        /* MAIN CONTAINER */
+        main { max-width: 900px; margin: -2rem auto 2rem; padding: 0 1rem; position: relative; z-index: 20; }
+
+        /* TABS */
+        .tabs { display: flex; justify-content: center; background: var(--white); padding: 0.5rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 2rem; overflow-x: auto; }
+        .tab-btn { background: none; border: none; padding: 0.8rem 1.5rem; cursor: pointer; font-size: 1rem; font-weight: 600; color: var(--text-gray); border-radius: 8px; transition: all 0.3s; }
+        .tab-btn:hover { background: #f3f4f6; color: var(--primary); }
+        .tab-btn.active { background: #eff6ff; color: var(--primary); }
+
+        /* CONTENT SECTIONS */
+        .section-content { display: none; background: var(--white); padding: 2rem; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); animation: fadeIn 0.4s ease; min-height: 300px; }
+        .section-content.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* About Section */
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+        .contact-item { display: flex; align-items: center; gap: 0.8rem; padding: 1rem; background: #f9fafb; border-radius: 8px; border: 1px solid var(--border); }
+        .contact-item i { font-size: 1.2rem; color: var(--primary); }
+        .contact-label { font-size: 0.75rem; text-transform: uppercase; color: #9ca3af; font-weight: bold; display: block; }
+        .contact-value { color: var(--text-dark); font-weight: 500; }
+
+        /* Skills Section */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .skill-card { border: 1px solid var(--border); padding: 1.5rem; border-radius: 10px; transition: transform 0.2s; }
+        .skill-card:hover { border-color: var(--primary-light); transform: translateY(-3px); }
+        .skill-title { font-size: 1.1rem; color: var(--primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; font-weight: 700; }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .skill-tag { background: #f3f4f6; padding: 0.3rem 0.8rem; border-radius: 4px; font-size: 0.9rem; color: var(--text-dark); border: 1px solid #e5e7eb; }
+
+        /* Experience Section */
+        .exp-item { border-left: 3px solid var(--primary); padding-left: 1.5rem; margin-bottom: 2rem; position: relative; }
+        .exp-item::before { content: ''; position: absolute; left: -9px; top: 0; width: 15px; height: 15px; background: var(--white); border: 3px solid var(--primary); border-radius: 50%; }
+        .exp-role { font-size: 1.2rem; font-weight: bold; color: var(--text-dark); }
+        .exp-company { color: var(--primary); font-weight: 600; margin-bottom: 0.5rem; display: block; }
+        .exp-date { font-size: 0.85rem; background: #f3f4f6; padding: 2px 8px; border-radius: 4px; color: var(--text-gray); display: inline-block; margin-bottom: 1rem; }
+        .exp-list li { margin-bottom: 0.5rem; color: var(--text-gray); font-size: 0.95rem; }
+
+        /* Projects Section */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .project-card { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: all 0.3s; display: flex; flex-direction: column; }
+        .project-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px rgba(0,0,0,0.1); }
+        .project-header { background: #f9fafb; padding: 1rem; border-bottom: 1px solid var(--border); }
+        .project-title { font-weight: bold; font-size: 1.1rem; color: var(--text-dark); }
+        .project-tech { font-size: 0.8rem; color: var(--primary); background: #eff6ff; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 0.3rem; }
+        .project-body { padding: 1rem; flex-grow: 1; color: var(--text-gray); font-size: 0.95rem; }
+        .project-footer { padding: 1rem; border-top: 1px solid var(--border); text-align: right; }
+        .project-link { color: var(--primary); text-decoration: none; font-weight: 600; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.3rem; }
+        .project-link:hover { text-decoration: underline; }
+
+        /* Footer */
+        footer { text-align: center; padding: 2rem; color: #9ca3af; font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .tabs { flex-wrap: wrap; }
+            .tab-btn { padding: 0.5rem 1rem; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1 id="name">Your Name</h1>
+            <p class="role" id="role">Full Stack Developer</p>
+            
+            <div class="social-links" id="social-links">
+                </div>
+
+            <a href="praveen_kumar_chittimalla_resume.pdf" download class="btn btn-download">
+                <i class="ph ph-download-simple"></i> Download Resume
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('about')">About</button>
+            <button class="tab-btn" onclick="switchTab('skills')">Skills</button>
+            <button class="tab-btn" onclick="switchTab('experience')">Experience</button>
+            <button class="tab-btn" onclick="switchTab('projects')">Projects</button>
+        </div>
+
+        <div id="about" class="section-content active">
+            </div>
+        <div id="skills" class="section-content"></div>
+        <div id="experience" class="section-content"></div>
+        <div id="projects" class="section-content"></div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Chittimalla Praveen Kumar. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // ==========================================
+        //  EDIT YOUR DATA HERE (Easy Config)
+        // ==========================================
+        const resumeData = {
+            personal: {
+                name: "Chittimalla Praveen Kumar",
+                role: "MERN Full Stack Developer",
+                summary: "Highly motivated Full Stack Developer with experience in the MERN stack. I excel in delivering results in fast-paced environments and leveraging diverse skill sets to solve complex problems.",
+                phone: "+91 9182487105",
+                email: "praveenkumarchittimala21@gmail.com",
+                location: "Nalgonda, Telangana",
+                github: "https://github.com/praveen9705",
+                linkedin: "https://www.linkedin.com/in/praveenkumarchittimalla"
+            },
+            skills: [
+                { category: "Frontend", items: ["React.js", "HTML5", "CSS3", "Bootstrap", "JavaScript", "TypeScript"] },
+                { category: "Backend", items: ["Node.js", "Express.js", "Python", "REST APIs"] },
+                { category: "Databases", items: ["MongoDB", "SQL", "Supabase"] },
+                { category: "Tools", items: ["Git", "GitHub", "VS Code", "Postman"] }
+            ],
+            experience: [
+                {
+                    role: "Full Stack Developer Intern",
+                    company: "CamelQ Software Solutions",
+                    period: "Apr 2025 - Present",
+                    description: "Built a PDF tool website using React, Node.js, Supabase, and TypeScript. Developed features like merge, split, and compress.",
+                    highlights: [
+                        "Architected modular code using React + TypeScript.",
+                        "Integrated Supabase for secure backend authentication.",
+                        "Achieved 100% responsive UI for mobile and desktop."
+                    ]
+                }
+            ],
+            projects: [
+                {
+                    title: "Food Munch",
+                    tech: "HTML, CSS, Bootstrap",
+                    desc: "A responsive food store website where users can view food items, details, and special offers.",
+                    link: "https://praveenkfoodmun.ccbp.tech"
+                },
+                {
+                    title: "Todos Application",
+                    tech: "JavaScript, HTML, CSS",
+                    desc: "Task management solution featuring CRUD operations and local storage persistence for data safety.",
+                    link: "https://chpraveenktodos.ccbp.tech"
+                },
+                {
+                    title: "Wikipedia Search",
+                    tech: "JavaScript, REST API",
+                    desc: "Custom search engine that fetches curated results from Wikipedia using asynchronous API calls.",
+                    link: "https://chpraveenkwiki.ccbp.tech"
+                }
+            ]
+        };
+
+        // ==========================================
+        //  LOGIC TO RENDER CONTENT (Do not edit below)
+        // ==========================================
+        
+        // Render Header
+        document.getElementById('name').textContent = resumeData.personal.name;
+        document.getElementById('role').textContent = resumeData.personal.role;
+        
+        const socialContainer = document.getElementById('social-links');
+        socialContainer.innerHTML = `
+            <a href="${resumeData.personal.github}" target="_blank" class="btn btn-glass"><i class="ph ph-github-logo"></i> GitHub</a>
+            <a href="${resumeData.personal.linkedin}" target="_blank" class="btn btn-glass"><i class="ph ph-linkedin-logo"></i> LinkedIn</a>
+            <a href="mailto:${resumeData.personal.email}" class="btn btn-glass"><i class="ph ph-envelope"></i> Email</a>
+        `;
+
+        // Render About
+        const aboutSection = document.getElementById('about');
+        aboutSection.innerHTML = `
+            <h2 style="margin-bottom:1rem; color:var(--primary);">About Me</h2>
+            <p style="color:var(--text-gray); margin-bottom:1.5rem;">${resumeData.personal.summary}</p>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <i class="ph ph-phone"></i>
+                    <div><span class="contact-label">Phone</span><span class="contact-value">${resumeData.personal.phone}</span></div>
+                </div>
+                <div class="contact-item">
+                    <i class="ph ph-envelope"></i>
+                    <div><span class="contact-label">Email</span><span class="contact-value" style="word-break:break-all;">${resumeData.personal.email}</span></div>
+                </div>
+                <div class="contact-item">
+                    <i class="ph ph-map-pin"></i>
+                    <div><span class="contact-label">Location</span><span class="contact-value">${resumeData.personal.location}</span></div>
+                </div>
+            </div>
+        `;
+
+        // Render Skills
+        const skillsSection = document.getElementById('skills');
+        skillsSection.innerHTML = `<div class="skills-grid">` + resumeData.skills.map(grp => `
+            <div class="skill-card">
+                <div class="skill-title"><i class="ph ph-code"></i> ${grp.category}</div>
+                <div class="skill-tags">
+                    ${grp.items.map(item => `<span class="skill-tag">${item}</span>`).join('')}
+                </div>
+            </div>
+        `).join('') + `</div>`;
+
+        // Render Experience
+        const expSection = document.getElementById('experience');
+        expSection.innerHTML = resumeData.experience.map(exp => `
+            <div class="exp-item">
+                <div class="exp-role">${exp.role}</div>
+                <span class="exp-company">${exp.company}</span>
+                <div class="exp-date">${exp.period}</div>
+                <p style="margin-bottom:0.5rem; font-style:italic; color:#6b7280;">${exp.description}</p>
+                <ul class="exp-list" style="list-style-position: inside;">
+                    ${exp.highlights.map(h => `<li>• ${h}</li>`).join('')}
+                </ul>
+            </div>
+        `).join('');
+
+        // Render Projects
+        const projSection = document.getElementById('projects');
+        projSection.innerHTML = `<div class="projects-grid">` + resumeData.projects.map(proj => `
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-title">${proj.title}</div>
+                    <div class="project-tech">${proj.tech}</div>
+                </div>
+                <div class="project-body">
+                    ${proj.desc}
+                </div>
+                <div class="project-footer">
+                    <a href="${proj.link}" target="_blank" class="project-link">View Project <i class="ph ph-arrow-square-out"></i></a>
+                </div>
+            </div>
+        `).join('') + `</div>`;
+
+        // Tab Switching Logic
+        function switchTab(tabName) {
+            // Hide all contents
+            document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+            // Remove active class from buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected
+            document.getElementById(tabName).classList.add('active');
+            // Highlight button
+            const buttons = document.querySelectorAll('.tab-btn');
+            // Simple way to find the button that was clicked or corresponds to the tab
+            for (let btn of buttons) {
+                if (btn.innerText.toLowerCase() === tabName) {
+                    btn.classList.add('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
